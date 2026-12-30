@@ -465,8 +465,8 @@ local delta_config = {}
 for mode, name in vim.spairs({ dark = "Nightdrive", light = "Daybreak" }) do
   local file = "vespertine-" .. name:lower():gsub(" ", "-")
   write("ghostty/" .. file, ghostty(palettes[mode]))
-  write(("wezterm/%s.toml"):format(file), wezterm(palettes[mode], "VESPERTINE / 84: " .. name))
-  local syntax = tmtheme(palettes[mode], "VESPERTINE / 84: " .. name)
+  write(("wezterm/%s.toml"):format(file), wezterm(palettes[mode], "vespertine-84: " .. name))
+  local syntax = tmtheme(palettes[mode], "vespertine-84: " .. name)
   write(("bat/%s.tmTheme"):format(file), syntax)
   write(("yazi/%s.yazi/tmtheme.xml"):format(file), syntax)
   write(("yazi/%s.yazi/flavor.toml"):format(file), yazi(palettes[mode]))
