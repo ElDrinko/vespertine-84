@@ -14,6 +14,8 @@ vespertine-84 is a glimpse into a future imagined by the past, brought to life i
 | Orange | ![orange](assets/swatches/vespertine-nightdrive-orange.svg) `#FF965C` | ![orange](assets/swatches/vespertine-daybreak-orange.svg) `#AA470B` |
 | Purple | ![purple](assets/swatches/vespertine-nightdrive-purple.svg) `#B58AFF` | ![purple](assets/swatches/vespertine-daybreak-purple.svg) `#7035B9` |
 
+[DESIGN.md](DESIGN.md) explains what each color means and how readable it is.
+
 ## Screenshots
 
 ### Nightdrive
