@@ -22,13 +22,17 @@ Vespertine ’84 is a glimpse into a future imagined by the past, brought to lif
 
 ![Diff in lazygit, dark mode](assets/lazygit-nightdrive.png)
 
+![Note in Obsidian, dark mode](assets/obsidian-nightdrive.png)
+
 ### Daybreak
 
 ![Python code in Neovim with lualine, light mode](assets/neovim-daybreak.png)
 
 ![Diff in lazygit, light mode](assets/lazygit-daybreak.png)
 
-The font is [Monaspace Xenon](https://monaspace.githubnext.com). lazygit's diff colors come from lazygit, not from this theme.
+![Note in Obsidian, light mode](assets/obsidian-daybreak.png)
+
+The terminal font is [Monaspace Xenon](https://monaspace.githubnext.com). lazygit's diff colors come from lazygit, not from this theme.
 
 ## Neovim
 
