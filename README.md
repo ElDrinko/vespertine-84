@@ -1,4 +1,4 @@
-# VESPERTINE / 84
+# Vespertine ’84
 
 Somewhere in 1984, neon lights bleed into the midnight sky, and synthesizers echo through empty streets.\
 Nightdrive captures the electric pulse of a city that never sleeps, while Daybreak carries the warmth of its first morning light.\
