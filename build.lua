@@ -184,6 +184,17 @@ local function obsidian()
     end
     t[#t + 1] = "}"
   end
+  vim.list_extend(t, {
+    "",
+    "/* Obsidian does not style inputs without a type, such as the filter box of the",
+    "   Tasks plugin. :where() lets any other rule win. */",
+    ":where(input:not([type])) {",
+    "  color: var(--text-normal);",
+    "  background-color: var(--background-modifier-form-field);",
+    "  border: 1px solid var(--background-modifier-border);",
+    "  border-radius: var(--input-radius);",
+    "}",
+  })
   return t
 end
 
