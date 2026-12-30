@@ -16,7 +16,7 @@ end
 
 vim.cmd.colorscheme("vespertine-nightdrive")
 check("dark")
-vim.cmd.colorscheme("vespertine-miami-morning")
+vim.cmd.colorscheme("vespertine-daybreak")
 check("light")
 vim.o.background = "dark" -- must switch mode without a new :colorscheme
 check("dark")

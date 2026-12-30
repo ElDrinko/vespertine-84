@@ -1,16 +1,16 @@
 # VESPERTINE / 84
 
-A retro neon color theme with two modes: **Nightdrive** (dark) and **Miami Morning** (light).
+A retro neon color theme with two modes: **Nightdrive** (dark) and **Daybreak** (light).
 
-| Color | Nightdrive | Miami Morning |
+| Color | Nightdrive | Daybreak |
 |---|---|---|
-| Background | ![background](assets/swatches/vespertine-nightdrive-bg.svg) `#100E1B` | ![background](assets/swatches/vespertine-miami-morning-bg.svg) `#FFF6EA` |
-| Text | ![text](assets/swatches/vespertine-nightdrive-fg.svg) `#EDE8F7` | ![text](assets/swatches/vespertine-miami-morning-fg.svg) `#2A2037` |
-| Pink | ![pink](assets/swatches/vespertine-nightdrive-pink.svg) `#FF62B6` | ![pink](assets/swatches/vespertine-miami-morning-pink.svg) `#AE136F` |
-| Cyan | ![cyan](assets/swatches/vespertine-nightdrive-cyan.svg) `#39DDF3` | ![cyan](assets/swatches/vespertine-miami-morning-cyan.svg) `#006D85` |
-| Green | ![green](assets/swatches/vespertine-nightdrive-green.svg) `#B5E66B` | ![green](assets/swatches/vespertine-miami-morning-green.svg) `#496C00` |
-| Orange | ![orange](assets/swatches/vespertine-nightdrive-orange.svg) `#FF965C` | ![orange](assets/swatches/vespertine-miami-morning-orange.svg) `#AA470B` |
-| Purple | ![purple](assets/swatches/vespertine-nightdrive-purple.svg) `#B58AFF` | ![purple](assets/swatches/vespertine-miami-morning-purple.svg) `#7035B9` |
+| Background | ![background](assets/swatches/vespertine-nightdrive-bg.svg) `#100E1B` | ![background](assets/swatches/vespertine-daybreak-bg.svg) `#FFF6EA` |
+| Text | ![text](assets/swatches/vespertine-nightdrive-fg.svg) `#EDE8F7` | ![text](assets/swatches/vespertine-daybreak-fg.svg) `#2A2037` |
+| Pink | ![pink](assets/swatches/vespertine-nightdrive-pink.svg) `#FF62B6` | ![pink](assets/swatches/vespertine-daybreak-pink.svg) `#AE136F` |
+| Cyan | ![cyan](assets/swatches/vespertine-nightdrive-cyan.svg) `#39DDF3` | ![cyan](assets/swatches/vespertine-daybreak-cyan.svg) `#006D85` |
+| Green | ![green](assets/swatches/vespertine-nightdrive-green.svg) `#B5E66B` | ![green](assets/swatches/vespertine-daybreak-green.svg) `#496C00` |
+| Orange | ![orange](assets/swatches/vespertine-nightdrive-orange.svg) `#FF965C` | ![orange](assets/swatches/vespertine-daybreak-orange.svg) `#AA470B` |
+| Purple | ![purple](assets/swatches/vespertine-nightdrive-purple.svg) `#B58AFF` | ![purple](assets/swatches/vespertine-daybreak-purple.svg) `#7035B9` |
 
 ## Screenshots
 
@@ -20,11 +20,11 @@ A retro neon color theme with two modes: **Nightdrive** (dark) and **Miami Morni
 
 ![Diff in lazygit, dark mode](assets/lazygit-nightdrive.png)
 
-### Miami Morning
+### Daybreak
 
-![Python code in Neovim with lualine, light mode](assets/neovim-miami-morning.png)
+![Python code in Neovim with lualine, light mode](assets/neovim-daybreak.png)
 
-![Diff in lazygit, light mode](assets/lazygit-miami-morning.png)
+![Diff in lazygit, light mode](assets/lazygit-daybreak.png)
 
 The font is [Monaspace Xenon](https://monaspace.githubnext.com). lazygit's diff colors come from lazygit, not from this theme.
 
@@ -57,7 +57,7 @@ return {
 }
 ```
 
-`vespertine-nightdrive` and `vespertine-miami-morning` pick a mode directly.
+`vespertine-nightdrive` and `vespertine-daybreak` pick a mode directly.
 
 ## lualine
 
@@ -72,7 +72,7 @@ require("lualine").setup({ options = { theme = "vespertine" } })
 Copy the files in `ghostty/` to `~/.config/ghostty/themes/`, then:
 
 ```
-theme = dark:vespertine-nightdrive,light:vespertine-miami-morning
+theme = dark:vespertine-nightdrive,light:vespertine-daybreak
 ```
 
 ## WezTerm
@@ -80,7 +80,7 @@ theme = dark:vespertine-nightdrive,light:vespertine-miami-morning
 Copy the files in `wezterm/` to `~/.config/wezterm/colors/`, then:
 
 ```lua
-config.color_scheme = "VESPERTINE / 84: Nightdrive" -- or "VESPERTINE / 84: Miami Morning"
+config.color_scheme = "VESPERTINE / 84: Nightdrive" -- or "VESPERTINE / 84: Daybreak"
 ```
 
 ## lazygit
