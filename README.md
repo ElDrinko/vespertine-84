@@ -16,6 +16,8 @@ vim.cmd.colorscheme("vespertine") -- follows 'background'
 
 `vespertine-nightdrive` and `vespertine-miami-morning` pick a mode directly.
 
+Tree-sitter and LSP semantic highlighting are supported. For tree-sitter, install the parsers you need, for example with [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter).
+
 ## lualine
 
 Comes with the Neovim plugin. `theme = "auto"` finds it, or set it yourself:

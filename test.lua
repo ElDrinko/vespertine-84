@@ -23,6 +23,21 @@ check("dark")
 vim.cmd.colorscheme("vespertine")
 check("dark")
 
+-- Neovim links these to the generic Special unless the theme sets them.
+for capture, role in pairs({
+  ["attribute.builtin"] = "attribute",
+  ["constructor.lua"] = "punctuation",
+  ["keyword.directive"] = "preprocessor",
+  ["markup.list.checked"] = "ok",
+  ["markup.list.unchecked"] = "fg_muted",
+  ["module.builtin"] = "module",
+  ["tag.delimiter"] = "delimiter",
+  ["variable.parameter.builtin"] = "parameter",
+}) do
+  local fg = vim.api.nvim_get_hl(0, { name = "@" .. capture, link = false }).fg
+  assert(fg and ("#%06X"):format(fg) == palettes.dark[role], "wrong color for @" .. capture)
+end
+
 -- A misspelled palette key would silently drop a color.
 for mode, palette in pairs(palettes) do
   palettes[mode] = setmetatable(palette, {
