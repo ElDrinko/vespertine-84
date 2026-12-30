@@ -6,6 +6,10 @@ Thanks for helping vespertine-84 light up more screens.
 
 Please use the [issue templates](https://github.com/ElDrinko/vespertine-84/issues/new/choose) for bugs, new tools and new flavors.
 
+## Which color goes where
+
+[DESIGN.md](DESIGN.md) explains what each color means. Please follow it for new tools and flavors.
+
 ## Adding a tool
 
 Every tool is welcome. You don't need to ask first.

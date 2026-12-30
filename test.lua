@@ -62,11 +62,14 @@ local function luminance(hex)
   end
   return sum
 end
+local function contrast(fg, bg)
+  local a, b = luminance(fg), luminance(bg)
+  return (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05)
+end
 for mode, p in pairs(palettes) do
   local function readable(fg, bg, what)
-    local a, b = luminance(fg), luminance(bg)
-    local contrast = (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05)
-    assert(contrast >= 4.5, ("%s %s: contrast is only %.2f"):format(mode, what, contrast))
+    local ratio = contrast(fg, bg)
+    assert(ratio >= 4.5, ("%s %s: contrast is only %.2f"):format(mode, what, ratio))
   end
   local text = { "fg", "fg_secondary", "fg_muted", "comment", "red", "orange", "yellow", "green", "teal", "cyan", "blue", "indigo", "purple", "pink", "peach" }
   for _, bg in ipairs({ "bg", "bg_float", "bg_sidebar", "bg_popup", "bg_highlight" }) do
@@ -81,6 +84,33 @@ for mode, p in pairs(palettes) do
     readable(p.terminal[i], p.bg, "terminal color " .. i)
   end
 end
+
+-- The contrast table in DESIGN.md must match the palette.
+local design = table.concat(vim.fn.readfile(root .. "/DESIGN.md"), "\n")
+local function documented(metric, ratio)
+  local row = ("| %s | %.2f:1 | %.2f:1 |"):format(metric, ratio(palettes.dark), ratio(palettes.light))
+  assert(design:find(row, 1, true), "DESIGN.md is out of date, it should say: " .. row)
+end
+local function syntax_on(bg)
+  return function(p)
+    local lowest = math.huge
+    for _, role in ipairs({
+      "keyword", "exception", "preprocessor", "module", "type", "type_parameter", "function_name", "function_builtin", "variable",
+      "parameter", "property", "constant", "string", "escape", "operator", "tag", "attribute", "deprecated", "comment",
+    }) do
+      lowest = math.min(lowest, contrast(p[role], p[bg]))
+    end
+    return lowest
+  end
+end
+documented("Primary foreground", function(p)
+  return contrast(p.fg, p.bg)
+end)
+documented("Minimum for syntax", syntax_on("bg"))
+documented("Minimum on the cursor line", syntax_on("bg_highlight"))
+documented("Minimum for diagnostics", function(p)
+  return math.min(contrast(p.error, p.error_bg), contrast(p.warning, p.warn_bg), contrast(p.info, p.info_bg), contrast(p.hint, p.hint_bg))
+end)
 
 -- Generated files must match the palette.
 local tmp = vim.fn.tempname()
