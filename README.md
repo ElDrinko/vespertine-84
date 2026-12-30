@@ -56,3 +56,7 @@ Edit `lua/vespertine/palette.lua`, then:
 nvim -l build.lua        # rewrites the Ghostty, WezTerm, lazygit and Obsidian files
 nvim --clean -l test.lua
 ```
+
+## License
+
+[MIT](LICENSE)
