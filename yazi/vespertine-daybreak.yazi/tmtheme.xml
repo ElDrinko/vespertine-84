@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key><string>VESPERTINE / 84: Daybreak</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict>
+      <key>background</key><string>#FFF6EA</string>
+      <key>foreground</key><string>#2A2037</string>
+      <key>caret</key><string>#2A2037</string>
+      <key>selection</key><string>#EADAF9</string>
+      <key>lineHighlight</key><string>#F3E6E8</string>
+      <key>gutterForeground</key><string>#94819E</string>
+    </dict></dict>
+    <dict><key>scope</key><string>comment, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#705D7E</string><key>fontStyle</key><string>italic</string></dict></dict>
+    <dict><key>scope</key><string>string, punctuation.definition.string</string><key>settings</key><dict><key>foreground</key><string>#496C00</string></dict></dict>
+    <dict><key>scope</key><string>constant, support.constant</string><key>settings</key><dict><key>foreground</key><string>#AA470B</string></dict></dict>
+    <dict><key>scope</key><string>constant.character.escape, string.regexp</string><key>settings</key><dict><key>foreground</key><string>#856000</string></dict></dict>
+    <dict><key>scope</key><string>keyword, storage</string><key>settings</key><dict><key>foreground</key><string>#AE136F</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator</string><key>settings</key><dict><key>foreground</key><string>#51465F</string></dict></dict>
+    <dict><key>scope</key><string>keyword.operator.word, keyword.operator.logical.python</string><key>settings</key><dict><key>foreground</key><string>#AE136F</string></dict></dict>
+    <dict><key>scope</key><string>punctuation</string><key>settings</key><dict><key>foreground</key><string>#51465F</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.function, support.function, variable.function</string><key>settings</key><dict><key>foreground</key><string>#006D85</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.type, entity.name.class, entity.name.struct, support.type, support.class</string><key>settings</key><dict><key>foreground</key><string>#7035B9</string></dict></dict>
+    <dict><key>scope</key><string>variable.parameter</string><key>settings</key><dict><key>foreground</key><string>#99512E</string></dict></dict>
+    <dict><key>scope</key><string>variable.language</string><key>settings</key><dict><key>foreground</key><string>#AA470B</string></dict></dict>
+    <dict><key>scope</key><string>meta.preprocessor, keyword.control.import.c, keyword.control.import.c++</string><key>settings</key><dict><key>foreground</key><string>#7035B9</string></dict></dict>
+    <dict><key>scope</key><string>entity.other.attribute-name, meta.annotation</string><key>settings</key><dict><key>foreground</key><string>#856000</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#B92548</string></dict></dict>
+    <dict><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#AE136F</string><key>fontStyle</key><string>bold</string></dict></dict>
+    <dict><key>scope</key><string>markup.raw</string><key>settings</key><dict><key>foreground</key><string>#496C00</string></dict></dict>
+    <dict><key>scope</key><string>markup.underline.link</string><key>settings</key><dict><key>foreground</key><string>#006D85</string><key>fontStyle</key><string>underline</string></dict></dict>
+    <dict><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>foreground</key><string>#2A2037</string><key>fontStyle</key><string>bold</string></dict></dict>
+    <dict><key>scope</key><string>markup.italic</string><key>settings</key><dict><key>foreground</key><string>#2A2037</string><key>fontStyle</key><string>italic</string></dict></dict>
+    <dict><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#496C00</string></dict></dict>
+    <dict><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>#2257BE</string></dict></dict>
+    <dict><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#B92548</string></dict></dict>
+    <dict><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>#B92548</string></dict></dict>
+  </array>
+</dict>
+</plist>

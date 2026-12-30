@@ -48,6 +48,11 @@ for mode, palette in pairs(palettes) do
   require("vespertine").load(mode)
 end
 
+-- tmux expands #F and #D in styles, so its colors must be lowercase.
+for _, file in ipairs(vim.fn.glob(root .. "/tmux/*.conf", true, true)) do
+  assert(not table.concat(vim.fn.readfile(file), "\n"):find("#%x*[A-F]"), file .. " has uppercase colors")
+end
+
 -- Generated files must match the palette.
 local tmp = vim.fn.tempname()
 arg = { tmp }
