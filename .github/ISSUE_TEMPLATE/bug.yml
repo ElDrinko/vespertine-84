@@ -1,0 +1,33 @@
+name: Bug report
+description: A color is wrong, missing or hard to read
+labels: [bug]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      placeholder: Neovim 0.12.0
+    validations:
+      required: true
+  - type: dropdown
+    id: flavor
+    attributes:
+      label: Flavor
+      multiple: true
+      options:
+        - Nightdrive
+        - Daybreak
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: What do you see, and what did you expect? A screenshot helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: Steps, a code sample or the relevant part of your config.
