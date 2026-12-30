@@ -37,7 +37,7 @@ end
 local tmp = vim.fn.tempname()
 arg = { tmp }
 dofile(root .. "/build.lua")
-for path in vim.fs.dir(tmp, { depth = 2 }) do
+for path in vim.fs.dir(tmp, { depth = 3 }) do
   if vim.fn.isdirectory(tmp .. "/" .. path) == 0 then
     local same = vim.deep_equal(vim.fn.readfile(tmp .. "/" .. path), vim.fn.readfile(root .. "/" .. path))
     assert(same, path .. " is out of date, run: nvim -l build.lua")

@@ -4,8 +4,8 @@ A retro neon color theme with two modes: **Nightdrive** (dark) and **Miami Morni
 
 | | Background | Text | Pink | Cyan | Green | Orange | Purple |
 |---|---|---|---|---|---|---|---|
-| Nightdrive | `#100E1B` | `#EDE8F7` | `#FF62B6` | `#39DDF3` | `#B5E66B` | `#FF965C` | `#B58AFF` |
-| Miami Morning | `#FFF6EA` | `#2A2037` | `#AE136F` | `#006D85` | `#496C00` | `#AA470B` | `#7035B9` |
+| Nightdrive | ![background](assets/swatches/vespertine-nightdrive-bg.svg)<br>`#100E1B` | ![text](assets/swatches/vespertine-nightdrive-fg.svg)<br>`#EDE8F7` | ![pink](assets/swatches/vespertine-nightdrive-pink.svg)<br>`#FF62B6` | ![cyan](assets/swatches/vespertine-nightdrive-cyan.svg)<br>`#39DDF3` | ![green](assets/swatches/vespertine-nightdrive-green.svg)<br>`#B5E66B` | ![orange](assets/swatches/vespertine-nightdrive-orange.svg)<br>`#FF965C` | ![purple](assets/swatches/vespertine-nightdrive-purple.svg)<br>`#B58AFF` |
+| Miami Morning | ![background](assets/swatches/vespertine-miami-morning-bg.svg)<br>`#FFF6EA` | ![text](assets/swatches/vespertine-miami-morning-fg.svg)<br>`#2A2037` | ![pink](assets/swatches/vespertine-miami-morning-pink.svg)<br>`#AE136F` | ![cyan](assets/swatches/vespertine-miami-morning-cyan.svg)<br>`#006D85` | ![green](assets/swatches/vespertine-miami-morning-green.svg)<br>`#496C00` | ![orange](assets/swatches/vespertine-miami-morning-orange.svg)<br>`#AA470B` | ![purple](assets/swatches/vespertine-miami-morning-purple.svg)<br>`#7035B9` |
 
 ## Screenshots
 
@@ -91,7 +91,7 @@ Copy `obsidian/` to `<vault>/.obsidian/themes/Vespertine 84/`, then choose it un
 Edit `lua/vespertine/palette.lua`, then:
 
 ```sh
-nvim -l build.lua        # rewrites the Ghostty, WezTerm, lazygit and Obsidian files
+nvim -l build.lua        # rewrites the Ghostty, WezTerm, lazygit and Obsidian files and the swatches
 nvim --clean -l test.lua
 ```
 
