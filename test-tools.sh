@@ -97,10 +97,10 @@ for theme in nightdrive:dark daybreak:light; do
     # no window needed: it reports an error when it can't load the scheme
     name=$([ "$mode" = dark ] && echo Nightdrive || echo Daybreak)
     echo "return { color_scheme = 'vespertine-84: $name', color_scheme_dirs = { '$root/wezterm' } }" >"$HOME/wezterm.lua"
-    if output=$(wezterm --config-file "$HOME/wezterm.lua" show-keys 2>&1) && ! grep -E 'ERROR|WARN' <<<"$output"; then
+    if output=$(wezterm --config-file "$HOME/wezterm.lua" show-keys 2>&1) && ! grep -qE 'ERROR|WARN' <<<"$output"; then
       echo "ok   wezterm $mode"
     else
-      echo "FAIL wezterm $mode"
+      printf 'FAIL wezterm %s:\n%s\n' "$mode" "$(head -20 <<<"$output")"
       failed=1
     fi
   fi
