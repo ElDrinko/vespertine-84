@@ -146,7 +146,7 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $(cat ~/.config/fzf/vespertine-nightd
 
 ## Obsidian
 
-Copy `obsidian/` to `<vault>/.obsidian/themes/vespertine-84/`, then choose it under Settings → Appearance. Both modes are included.
+Copy `manifest.json` and `obsidian/theme.css` to `<vault>/.obsidian/themes/vespertine-84/`, then choose it under Settings → Appearance. Both modes are included.
 
 ## Changing colors
 

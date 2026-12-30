@@ -122,7 +122,9 @@ for f in glob.glob("ghostty/*"):
     assert len(lines) == 22, f
     for line in lines:
         assert re.fullmatch(r"([a-z-]+ = |palette = \d+=)" + hexcolor.pattern, line), f"{f}: {line}"
-assert {"name", "version", "minAppVersion"} <= json.load(open("obsidian/manifest.json")).keys()
+manifest = json.load(open("manifest.json"))  # Obsidian needs it in the root
+assert {"name", "author", "minAppVersion"} <= manifest.keys()
+assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]), "manifest.json: the version must look like 1.0.0"
 css = re.sub(r"/\*.*?\*/", "", open("obsidian/theme.css").read(), flags=re.S)
 for rule in filter(str.strip, css.split("}")):
     selector, body = rule.split("{")
