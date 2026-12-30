@@ -1,4 +1,4 @@
--- Writes the app themes from lua/vespertine/palette.lua. Run: nvim -l build.lua [outdir]
+-- Writes the app themes and README swatches from lua/vespertine/palette.lua. Run: nvim -l build.lua [outdir]
 local root = vim.fs.dirname(vim.fs.abspath(debug.getinfo(1, "S").source:sub(2)))
 local palettes = dofile(root .. "/lua/vespertine/palette.lua")
 local out = arg[1] or root
@@ -187,10 +187,18 @@ local function obsidian()
   return t
 end
 
-for mode, name in pairs({ dark = "Nightdrive", light = "Miami Morning" }) do
+for mode, name in pairs({ dark = "Nightdrive", light = "Daybreak" }) do
   local file = "vespertine-" .. name:lower():gsub(" ", "-")
   write("ghostty/" .. file, ghostty(palettes[mode]))
   write(("wezterm/%s.toml"):format(file), wezterm(palettes[mode], "VESPERTINE / 84: " .. name))
+  -- README swatches; the gray outline keeps them visible on any page background
+  for _, key in ipairs({ "bg", "fg", "pink", "cyan", "green", "orange", "purple" }) do
+    write(("assets/swatches/%s-%s.svg"):format(file, key), {
+      '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32">',
+      ('  <rect x="0.5" y="0.5" width="63" height="31" rx="6" fill="%s" stroke="#808080"/>'):format(palettes[mode][key]),
+      "</svg>",
+    })
+  end
 end
 write("lazygit/vespertine.yml", lazygit())
 write("obsidian/theme.css", obsidian())

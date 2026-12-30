@@ -16,7 +16,7 @@ end
 
 vim.cmd.colorscheme("vespertine-nightdrive")
 check("dark")
-vim.cmd.colorscheme("vespertine-miami-morning")
+vim.cmd.colorscheme("vespertine-daybreak")
 check("light")
 vim.o.background = "dark" -- must switch mode without a new :colorscheme
 check("dark")
@@ -52,7 +52,7 @@ end
 local tmp = vim.fn.tempname()
 arg = { tmp }
 dofile(root .. "/build.lua")
-for path in vim.fs.dir(tmp, { depth = 2 }) do
+for path in vim.fs.dir(tmp, { depth = 3 }) do
   if vim.fn.isdirectory(tmp .. "/" .. path) == 0 then
     local same = vim.deep_equal(vim.fn.readfile(tmp .. "/" .. path), vim.fn.readfile(root .. "/" .. path))
     assert(same, path .. " is out of date, run: nvim -l build.lua")
