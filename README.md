@@ -155,6 +155,10 @@ nvim -l build.lua        # rewrites the files for every app except Neovim, and t
 nvim --clean -l test.lua
 ```
 
+## Contributing
+
+New tools are always welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)

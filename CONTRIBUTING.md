@@ -1,0 +1,32 @@
+# Contributing
+
+Thanks for helping Vespertine ’84 light up more screens.
+
+## Issues and feature requests
+
+Please use the [issue templates](https://github.com/ElDrinko/vespertine-84/issues/new/choose) for bugs, new tools and new flavors.
+
+## Adding a tool
+
+Every tool is welcome. You don't need to ask first.
+
+1. Add a function for it to `build.lua` that takes its colors from the palette. Don't write hex codes by hand.
+2. Run `nvim -l build.lua` to create the files, and commit them too.
+3. Try it in the tool, in both Nightdrive and Daybreak.
+4. Add setup steps to the README.
+
+Neovim plugins go in `lua/vespertine/init.lua` instead.
+
+## Adding a flavor
+
+A new flavor needs a name with a retro feel, like Nightdrive and Daybreak. Please suggest it with the feature request template first, so we can agree on the name and colors before you build it.
+
+It has to define every color that the existing flavors in `lua/vespertine/palette.lua` have.
+
+## Pull requests
+
+CI must pass before a pull request is merged. Run the same test on your computer with:
+
+```sh
+nvim --clean -l test.lua
+```
