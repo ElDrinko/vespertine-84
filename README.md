@@ -1,8 +1,10 @@
 # VESPERTINE / 84
 
-A retro neon color theme with two modes: **Nightdrive** (dark) and **Daybreak** (light).
+Somewhere in 1984, neon lights bleed into the midnight sky, and synthesizers echo through empty streets.\
+Nightdrive captures the electric pulse of a city that never sleeps, while Daybreak carries the warmth of its first morning light.\
+Vespertine ’84 is a glimpse into a future imagined by the past, brought to life in your editor.
 
-| Color | Nightdrive | Daybreak |
+| Color | Nightdrive (dark) | Daybreak (light) |
 |---|---|---|
 | Background | ![background](assets/swatches/vespertine-nightdrive-bg.svg) `#100E1B` | ![background](assets/swatches/vespertine-daybreak-bg.svg) `#FFF6EA` |
 | Text | ![text](assets/swatches/vespertine-nightdrive-fg.svg) `#EDE8F7` | ![text](assets/swatches/vespertine-daybreak-fg.svg) `#2A2037` |
