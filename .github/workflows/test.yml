@@ -1,0 +1,37 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the latest version of each tool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          gh release download stable -R neovim/neovim -p nvim-linux-x86_64.tar.gz
+          gh release download -R sharkdp/bat -p '*-x86_64-unknown-linux-gnu.tar.gz'
+          gh release download -R dandavison/delta -p '*-x86_64-unknown-linux-gnu.tar.gz'
+          gh release download -R junegunn/fzf -p '*-linux_amd64.tar.gz'
+          gh release download -R jesseduffield/lazygit -p '*_linux_x86_64.tar.gz'
+          gh release download -R sxyazi/yazi -p yazi-x86_64-unknown-linux-gnu.zip
+          gh release download -R wezterm/wezterm -p '*.Ubuntu22.04.deb'
+          # the package also installs the libraries WezTerm needs
+          sudo apt-get update -q && sudo apt-get install -qy tmux ./wezterm-*.deb
+          for f in *.tar.*; do tar xf "$f"; done
+          unzip -q yazi-*.zip
+          for tool in nvim bat delta fzf lazygit yazi; do
+            dirname "$(realpath "$(find . -name "$tool" -type f -perm -u+x | head -1)")" >> "$GITHUB_PATH"
+          done
+      - run: nvim --clean -l test.lua
+      - run: ./test-tools.sh

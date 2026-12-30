@@ -13,7 +13,8 @@ Every tool is welcome. You don't need to ask first.
 1. Add a function for it to `build.lua` that takes its colors from the palette. Don't write hex codes by hand.
 2. Run `nvim -l build.lua` to create the files, and commit them too.
 3. Try it in the tool, in both Nightdrive and Daybreak.
-4. Add setup steps to the README.
+4. Add a check to `test-tools.sh`, if the tool runs without a screen.
+5. Add setup steps to the README.
 
 Neovim plugins go in `lua/vespertine/init.lua` instead.
 
@@ -25,8 +26,9 @@ It has to define every color that the existing flavors in `lua/vespertine/palett
 
 ## Pull requests
 
-CI must pass before a pull request is merged. Run the same test on your computer with:
+CI must pass before a pull request is merged. Run the same tests on your computer with:
 
 ```sh
-nvim --clean -l test.lua
+nvim --clean -l test.lua # palette, contrast and generated files
+./test-tools.sh          # opens each theme in its real app, skips tools you don't have
 ```
