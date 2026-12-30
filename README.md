@@ -1,8 +1,8 @@
-# VESPERTINE / 84
+# vespertine-84
 
 Somewhere in 1984, neon lights bleed into the midnight sky, and synthesizers echo through empty streets.\
 Nightdrive captures the electric pulse of a city that never sleeps, while Daybreak carries the warmth of its first morning light.\
-Vespertine ’84 is a glimpse into a future imagined by the past, brought to life in your editor.
+vespertine-84 is a glimpse into a future imagined by the past, brought to life in your editor.
 
 | Color | Nightdrive (dark) | Daybreak (light) |
 |---|---|---|
@@ -79,7 +79,7 @@ theme = dark:vespertine-nightdrive,light:vespertine-daybreak
 Copy the files in `wezterm/` to `~/.config/wezterm/colors/`, then:
 
 ```lua
-config.color_scheme = "VESPERTINE / 84: Nightdrive" -- or "VESPERTINE / 84: Daybreak"
+config.color_scheme = "vespertine-84: Nightdrive" -- or "vespertine-84: Daybreak"
 ```
 
 ## lazygit
@@ -144,7 +144,7 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $(cat ~/.config/fzf/vespertine-nightd
 
 ## Obsidian
 
-Copy `obsidian/` to `<vault>/.obsidian/themes/Vespertine 84/`, then choose it under Settings → Appearance. Both modes are included.
+Copy `obsidian/` to `<vault>/.obsidian/themes/vespertine-84/`, then choose it under Settings → Appearance. Both modes are included.
 
 ## Changing colors
 

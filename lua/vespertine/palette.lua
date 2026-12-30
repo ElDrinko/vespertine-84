@@ -1,4 +1,4 @@
--- Vespertine 84: Nightdrive (dark) and Daybreak (light).
+-- vespertine-84: Nightdrive (dark) and Daybreak (light).
 -- Place in lua/vespertine/palette.lua.
 local M = {}
 
