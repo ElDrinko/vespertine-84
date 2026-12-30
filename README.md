@@ -2,7 +2,7 @@
 
 Somewhere in 1984, neon lights bleed into the midnight sky, and synthesizers echo through empty streets.\
 Nightdrive captures the electric pulse of a city that never sleeps, while Daybreak carries the warmth of its first morning light.\
-Vespertine ’84 is a glimpse into a future imagined by the past, brought to life in your editor.
+vespertine-84 is a glimpse into a future imagined by the past, brought to life in your editor.
 
 | Color | Nightdrive (dark) | Daybreak (light) |
 |---|---|---|
