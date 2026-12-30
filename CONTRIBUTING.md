@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping Vespertine ’84 light up more screens.
+Thanks for helping vespertine-84 light up more screens.
 
 ## Issues and feature requests
 
