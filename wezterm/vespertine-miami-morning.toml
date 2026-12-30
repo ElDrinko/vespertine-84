@@ -1,0 +1,23 @@
+[metadata]
+name = "VESPERTINE / 84: Miami Morning"
+
+[colors]
+background = "#FFF6EA"
+foreground = "#2A2037"
+cursor_bg = "#2A2037"
+cursor_border = "#2A2037"
+cursor_fg = "#FFF6EA"
+selection_bg = "#EADAF9"
+selection_fg = "#2A2037"
+split = "#BFA9BE"
+scrollbar_thumb = "#BFA9BE"
+ansi = ["#2A2037", "#B82645", "#496C00", "#856000", "#2257BE", "#AE136F", "#006D85", "#72617C"]
+brights = ["#705D7E", "#B92548", "#427600", "#8B5C00", "#244FCA", "#B40F79", "#006F89", "#51465F"]
+
+[colors.tab_bar]
+background = "#EFE2D8"
+active_tab = { bg_color = "#FFF6EA", fg_color = "#AE136F" }
+inactive_tab = { bg_color = "#F5E9E0", fg_color = "#72617C" }
+inactive_tab_hover = { bg_color = "#F3E6E8", fg_color = "#2A2037" }
+new_tab = { bg_color = "#EFE2D8", fg_color = "#72617C" }
+new_tab_hover = { bg_color = "#F3E6E8", fg_color = "#2A2037" }

@@ -1,0 +1,23 @@
+[metadata]
+name = "VESPERTINE / 84: After Hours"
+
+[colors]
+background = "#100E1B"
+foreground = "#EDE8F7"
+cursor_bg = "#FFF1DF"
+cursor_border = "#FFF1DF"
+cursor_fg = "#100E1B"
+selection_bg = "#362451"
+selection_fg = "#EDE8F7"
+split = "#413254"
+scrollbar_thumb = "#413254"
+ansi = ["#251C36", "#E84C6B", "#9ACB50", "#E6B942", "#5487E8", "#E34C9F", "#25C6DE", "#C2B8D5"]
+brights = ["#9283AA", "#FF627E", "#B5E66B", "#FFDA62", "#6B9FFF", "#FF62B6", "#39DDF3", "#FFF1DF"]
+
+[colors.tab_bar]
+background = "#0B0913"
+active_tab = { bg_color = "#100E1B", fg_color = "#FF62B6" }
+inactive_tab = { bg_color = "#0D0B17", fg_color = "#A297B6" }
+inactive_tab_hover = { bg_color = "#211831", fg_color = "#EDE8F7" }
+new_tab = { bg_color = "#0B0913", fg_color = "#A297B6" }
+new_tab_hover = { bg_color = "#211831", fg_color = "#EDE8F7" }

@@ -1,0 +1,55 @@
+gui:
+  darkTheme:
+    activeBorderColor:
+      - "#FF62B6"
+      - bold
+    inactiveBorderColor:
+      - "#413254"
+    searchingActiveBorderColor:
+      - "#FFDA62"
+      - bold
+    optionsTextColor:
+      - "#6B9FFF"
+    selectedLineBgColor:
+      - "#362451"
+    inactiveViewSelectedLineBgColor:
+      - "#211831"
+    cherryPickedCommitFgColor:
+      - "#100E1B"
+    cherryPickedCommitBgColor:
+      - "#39DDF3"
+    markedBaseCommitFgColor:
+      - "#100E1B"
+    markedBaseCommitBgColor:
+      - "#FFDA62"
+    unstagedChangesColor:
+      - "#FF627E"
+    defaultFgColor:
+      - "#EDE8F7"
+  lightTheme:
+    activeBorderColor:
+      - "#AE136F"
+      - bold
+    inactiveBorderColor:
+      - "#BFA9BE"
+    searchingActiveBorderColor:
+      - "#856000"
+      - bold
+    optionsTextColor:
+      - "#2257BE"
+    selectedLineBgColor:
+      - "#EADAF9"
+    inactiveViewSelectedLineBgColor:
+      - "#F3E6E8"
+    cherryPickedCommitFgColor:
+      - "#FFF6EA"
+    cherryPickedCommitBgColor:
+      - "#006D85"
+    markedBaseCommitFgColor:
+      - "#FFF6EA"
+    markedBaseCommitBgColor:
+      - "#856000"
+    unstagedChangesColor:
+      - "#B92548"
+    defaultFgColor:
+      - "#2A2037"
