@@ -50,15 +50,6 @@ With [lazy.nvim](https://github.com/folke/lazy.nvim):
 }
 ```
 
-With [LazyVim](https://www.lazyvim.org), in `lua/plugins/vespertine.lua`:
-
-```lua
-return {
-  { "ElDrinko/vespertine-84", lazy = false, priority = 1000 },
-  { "LazyVim/LazyVim", opts = { colorscheme = "vespertine" } },
-}
-```
-
 `vespertine-nightdrive` and `vespertine-daybreak` pick a mode directly.
 
 ## lualine
