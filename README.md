@@ -86,6 +86,62 @@ config.color_scheme = "VESPERTINE / 84: Nightdrive" -- or "VESPERTINE / 84: Dayb
 
 Copy the `darkTheme` and `lightTheme` blocks from `lazygit/vespertine.yml` into the `gui:` section of `~/.config/lazygit/config.yml`. lazygit picks the one that fits your terminal background. This needs a lazygit version that supports `gui.darkTheme`.
 
+## tmux
+
+Copy the files in `tmux/` to `~/.config/tmux/`, then in `tmux.conf`:
+
+```tmux
+source-file ~/.config/tmux/vespertine-nightdrive.conf # or vespertine-daybreak.conf
+```
+
+This only sets colors. Your status line keeps its layout, and colors written into its formats still win.
+
+## yazi
+
+Copy the folders in `yazi/` to `~/.config/yazi/flavors/`, then in `~/.config/yazi/theme.toml`:
+
+```toml
+[flavor]
+dark = "vespertine-nightdrive"
+light = "vespertine-daybreak"
+```
+
+## bat
+
+```sh
+mkdir -p "$(bat --config-dir)/themes"
+cp bat/*.tmTheme "$(bat --config-dir)/themes/"
+bat cache --build
+```
+
+Then in the bat config file:
+
+```
+--theme-dark="vespertine-nightdrive"
+--theme-light="vespertine-daybreak"
+```
+
+bat asks the terminal whether it is dark or light. It can't do that when its output goes to another program, such as an fzf preview, so pass `--theme=vespertine-nightdrive` there.
+
+## delta
+
+delta uses bat's themes, so set up bat first. Copy `delta/vespertine.gitconfig` to `~/.config/delta/`, then in your git config:
+
+```gitconfig
+[include]
+  path = ~/.config/delta/vespertine.gitconfig
+[delta]
+  features = vespertine-nightdrive # or vespertine-daybreak
+```
+
+## fzf
+
+Copy the files in `fzf/` to `~/.config/fzf/`, then in your shell config:
+
+```sh
+export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $(cat ~/.config/fzf/vespertine-nightdrive.opts)" # or vespertine-daybreak.opts
+```
+
 ## Obsidian
 
 Copy `obsidian/` to `<vault>/.obsidian/themes/Vespertine 84/`, then choose it under Settings → Appearance. Both modes are included.
@@ -95,7 +151,7 @@ Copy `obsidian/` to `<vault>/.obsidian/themes/Vespertine 84/`, then choose it un
 Edit `lua/vespertine/palette.lua`, then:
 
 ```sh
-nvim -l build.lua        # rewrites the Ghostty, WezTerm, lazygit and Obsidian files and the swatches
+nvim -l build.lua        # rewrites the files for every app except Neovim, and the swatches
 nvim --clean -l test.lua
 ```
 

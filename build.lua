@@ -2,6 +2,13 @@
 local root = vim.fs.dirname(vim.fs.abspath(debug.getinfo(1, "S").source:sub(2)))
 local palettes = dofile(root .. "/lua/vespertine/palette.lua")
 local out = arg[1] or root
+for _, p in pairs(palettes) do
+  setmetatable(p, {
+    __index = function(_, key)
+      error("unknown palette key: " .. key)
+    end,
+  })
+end
 
 local function write(path, lines)
   path = out .. "/" .. path
@@ -198,10 +205,274 @@ local function obsidian()
   return t
 end
 
-for mode, name in pairs({ dark = "Nightdrive", light = "Daybreak" }) do
+local function tmux(p)
+  local t = {}
+  local function set(name, style)
+    -- -q: older tmux versions lack some of these
+    -- lowercase: tmux expands #F and #D in styles, which breaks colors such as #FF62B6
+    t[#t + 1] = ('set -gq %s "%s"'):format(name, style:lower())
+  end
+  local function on(fg, bg)
+    return ("fg=%s,bg=%s"):format(fg, bg)
+  end
+  set("status-style", on(p.fg_secondary, p.bg_sidebar))
+  set("status-left-style", on(p.bg, p.purple) .. ",bold")
+  set("status-right-style", "fg=" .. p.fg_muted)
+  set("window-status-style", "fg=" .. p.fg_muted)
+  set("window-status-current-style", on(p.bg, p.pink) .. ",bold")
+  set("window-status-activity-style", "fg=" .. p.yellow)
+  set("window-status-bell-style", "fg=" .. p.red .. ",bold")
+  set("pane-border-style", "fg=" .. p.border)
+  set("pane-active-border-style", "fg=" .. p.border_focus)
+  set("display-panes-colour", p.fg_muted)
+  set("display-panes-active-colour", p.pink)
+  set("message-style", on(p.bg, p.yellow) .. ",bold")
+  set("message-command-style", on(p.bg, p.yellow) .. ",bold")
+  set("mode-style", on(p.fg, p.bg_selection))
+  set("copy-mode-match-style", on(p.search_fg, p.search_bg))
+  set("copy-mode-current-match-style", on(p.search_current_fg, p.search_current_bg))
+  set("copy-mode-mark-style", on(p.bg, p.red))
+  set("menu-style", on(p.fg, p.bg_popup))
+  set("menu-selected-style", on(p.bg, p.pink))
+  set("menu-border-style", on(p.border, p.bg_popup))
+  set("popup-border-style", "fg=" .. p.border)
+  set("clock-mode-colour", p.purple)
+  return t
+end
+
+-- Syntax colors for bat, delta and yazi's preview.
+local function tmtheme(p, name)
+  local t = {
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
+    '<plist version="1.0">',
+    "<dict>",
+    ("  <key>name</key><string>%s</string>"):format(name),
+    "  <key>settings</key>",
+    "  <array>",
+    "    <dict><key>settings</key><dict>",
+  }
+  for _, v in ipairs({
+    { "background", p.bg },
+    { "foreground", p.fg },
+    { "caret", p.cursor },
+    { "selection", p.bg_selection },
+    { "lineHighlight", p.bg_highlight },
+    { "gutterForeground", p.line_number },
+  }) do
+    t[#t + 1] = ("      <key>%s</key><string>%s</string>"):format(v[1], v[2])
+  end
+  t[#t + 1] = "    </dict></dict>"
+  for _, v in ipairs({
+    { "comment, punctuation.definition.comment", p.comment, "italic" },
+    { "string, punctuation.definition.string", p.string },
+    { "constant, support.constant", p.constant },
+    { "constant.character.escape, string.regexp", p.escape },
+    { "keyword, storage", p.keyword },
+    { "keyword.operator", p.operator },
+    { "keyword.operator.word, keyword.operator.logical.python", p.keyword },
+    { "punctuation", p.punctuation },
+    { "entity.name.function, support.function, variable.function", p.function_name },
+    { "entity.name.type, entity.name.class, entity.name.struct, support.type, support.class", p.type },
+    { "variable.parameter", p.parameter },
+    { "variable.language", p.constant_builtin },
+    { "meta.preprocessor, keyword.control.import.c, keyword.control.import.c++", p.preprocessor },
+    { "entity.other.attribute-name, meta.annotation", p.attribute },
+    { "entity.name.tag", p.tag },
+    { "markup.heading, entity.name.section", p.pink, "bold" },
+    { "markup.raw", p.string },
+    { "markup.underline.link", p.cyan, "underline" },
+    { "markup.bold", p.fg, "bold" },
+    { "markup.italic", p.fg, "italic" },
+    { "markup.inserted", p.git_add },
+    { "markup.changed", p.git_change },
+    { "markup.deleted", p.git_delete },
+    { "invalid", p.error },
+  }) do
+    local style = v[3] and ("<key>fontStyle</key><string>%s</string>"):format(v[3]) or ""
+    t[#t + 1] = ("    <dict><key>scope</key><string>%s</string><key>settings</key><dict><key>foreground</key><string>%s</string>%s</dict></dict>"):format(v[1], v[2], style)
+  end
+  return vim.list_extend(t, { "  </array>", "</dict>", "</plist>" })
+end
+
+local function yazi(p)
+  local t = {}
+  local function section(name)
+    vim.list_extend(t, t[1] and { "", name } or { name })
+  end
+  local function set(key, fg, bg, extra)
+    local style = {}
+    if fg then
+      style[#style + 1] = ('fg = "%s"'):format(fg)
+    end
+    if bg then
+      style[#style + 1] = ('bg = "%s"'):format(bg)
+    end
+    style[#style + 1] = extra
+    t[#t + 1] = ("%s = { %s }"):format(key, table.concat(style, ", "))
+  end
+  local bold = "bold = true"
+
+  section("[app]")
+  set("overall", p.fg, p.bg)
+  section("[mgr]")
+  set("cwd", p.cyan)
+  set("find_keyword", p.yellow, nil, bold)
+  set("find_position", p.pink, nil, bold)
+  set("marker_copied", p.green, p.green)
+  set("marker_cut", p.red, p.red)
+  set("marker_marked", p.cyan, p.cyan)
+  set("marker_selected", p.yellow, p.yellow)
+  set("count_copied", p.bg, p.green)
+  set("count_cut", p.bg, p.red)
+  set("count_selected", p.bg, p.yellow)
+  set("border_style", p.border)
+  section("[tabs]")
+  set("active", p.bg, p.pink, bold)
+  set("inactive", p.fg_muted, p.bg_popup)
+  section("[mode]")
+  for _, mode in ipairs({ { "normal", p.mode_normal }, { "select", p.mode_visual }, { "unset", p.mode_replace } }) do
+    set(mode[1] .. "_main", p.bg, mode[2], bold)
+    set(mode[1] .. "_alt", mode[2], p.bg_popup)
+  end
+  section("[indicator]")
+  set("parent", nil, p.bg_selection)
+  set("current", p.bg, p.pink, bold)
+  set("preview", nil, p.bg_highlight)
+  section("[status]")
+  set("overall", p.fg_secondary, p.bg_sidebar)
+  set("perm_sep", p.line_number)
+  set("perm_type", p.blue)
+  set("perm_read", p.yellow)
+  set("perm_write", p.red)
+  set("perm_exec", p.green)
+  set("progress_label", p.fg, nil, bold)
+  set("progress_normal", p.purple, p.bg_popup)
+  set("progress_error", p.red, p.bg_popup)
+  section("[which]")
+  set("border", p.border)
+  set("cand", p.cyan)
+  set("rest", p.fg_muted)
+  set("desc", p.fg)
+  set("separator_style", p.line_number)
+  for _, name in ipairs({ "confirm", "spot", "pick", "input", "cmp", "tasks", "help" }) do
+    section(("[%s]"):format(name))
+    set("border", p.border)
+    if name == "confirm" or name == "spot" or name == "input" or name == "tasks" then
+      set("title", p.pink, nil, bold)
+    end
+    if name == "confirm" then
+      set("btn_yes", p.bg, p.pink, bold)
+    elseif name == "spot" then
+      set("tbl_col", p.cyan)
+      set("tbl_cell", p.bg, p.pink)
+    elseif name == "input" then
+      set("selected", nil, p.bg_selection)
+    elseif name == "pick" or name == "cmp" then
+      set("active", p.bg, p.pink, bold)
+    else
+      set("hovered", p.bg, p.pink, bold)
+    end
+    if name == "help" then
+      set("chord", p.cyan)
+    end
+  end
+  section("[notify]")
+  set("title_info", p.info)
+  set("title_warn", p.warning)
+  set("title_error", p.error)
+  section("[filetype]")
+  t[#t + 1] = "rules = ["
+  for _, rule in ipairs({
+    { 'mime = "**/image/*"', p.yellow },
+    { 'mime = "**/{audio,video}/*"', p.purple },
+    { 'mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}"', p.orange },
+    { 'mime = "**/application/{pdf,doc,rtf}"', p.teal },
+    { 'url = "*", is = "orphan"', p.red },
+    { 'url = "*", is = "link"', p.cyan },
+    { 'url = "*/", is = "link"', p.cyan },
+    { 'url = "*", is = "exec"', p.green },
+    { 'url = "*/"', p.blue },
+    { 'url = "*"', p.fg },
+  }) do
+    t[#t + 1] = ('  { %s, fg = "%s" },'):format(rule[1], rule[2])
+  end
+  t[#t + 1] = "]"
+  return t
+end
+
+local function delta(p, file, mode)
+  local t = { ('[delta "%s"]'):format(file), ("  %s = true"):format(mode), "  syntax-theme = " .. file }
+  for _, v in ipairs({
+    { "zero-style", "syntax" },
+    { "minus-style", "syntax " .. p.diff_delete_bg },
+    { "minus-emph-style", ("bold %s %s"):format(p.bg, p.git_delete) },
+    { "plus-style", "syntax " .. p.diff_add_bg },
+    { "plus-emph-style", ("bold %s %s"):format(p.bg, p.git_add) },
+    { "whitespace-error-style", ("%s %s"):format(p.bg, p.red) },
+    { "file-style", "bold " .. p.pink },
+    { "file-decoration-style", p.border .. " ul" },
+    { "hunk-header-style", "syntax" },
+    { "hunk-header-file-style", p.blue },
+    { "hunk-header-line-number-style", p.cyan },
+    { "hunk-header-decoration-style", p.border .. " box" },
+    { "commit-style", "bold " .. p.yellow },
+    { "line-numbers-minus-style", p.git_delete },
+    { "line-numbers-plus-style", p.git_add },
+    { "line-numbers-zero-style", p.line_number },
+    { "line-numbers-left-style", p.border },
+    { "line-numbers-right-style", p.border },
+    { "blame-palette", table.concat({ p.bg, p.bg_float, p.bg_highlight, p.bg_popup }, " ") },
+    { "grep-file-style", p.blue },
+    { "grep-line-number-style", p.cyan },
+    { "grep-match-word-style", ("bold %s %s"):format(p.search_fg, p.search_bg) },
+  }) do
+    -- quoted, as git reads an unquoted # as a comment
+    t[#t + 1] = ('  %s = "%s"'):format(v[1], v[2])
+  end
+  return t
+end
+
+local function fzf(p)
+  local t = {}
+  for _, v in ipairs({
+    { "fg", p.fg },
+    { "bg", p.bg },
+    { "hl", p.pink },
+    { "fg+", p.fg },
+    { "bg+", p.bg_selection },
+    { "hl+", p.pink },
+    { "gutter", p.bg },
+    { "query", p.fg },
+    { "disabled", p.fg_muted },
+    { "info", p.fg_muted },
+    { "border", p.border },
+    { "separator", p.border },
+    { "scrollbar", p.border },
+    { "label", p.fg_secondary },
+    { "prompt", p.cyan },
+    { "pointer", p.pink },
+    { "marker", p.yellow },
+    { "spinner", p.purple },
+    { "header", p.blue },
+  }) do
+    t[#t + 1] = v[1] .. ":" .. v[2]
+  end
+  return { "--color=" .. table.concat(t, ",") }
+end
+
+local delta_config = {}
+for mode, name in vim.spairs({ dark = "Nightdrive", light = "Daybreak" }) do
   local file = "vespertine-" .. name:lower():gsub(" ", "-")
   write("ghostty/" .. file, ghostty(palettes[mode]))
   write(("wezterm/%s.toml"):format(file), wezterm(palettes[mode], "VESPERTINE / 84: " .. name))
+  local syntax = tmtheme(palettes[mode], "VESPERTINE / 84: " .. name)
+  write(("bat/%s.tmTheme"):format(file), syntax)
+  write(("yazi/%s.yazi/tmtheme.xml"):format(file), syntax)
+  write(("yazi/%s.yazi/flavor.toml"):format(file), yazi(palettes[mode]))
+  write(("tmux/%s.conf"):format(file), tmux(palettes[mode]))
+  write(("fzf/%s.opts"):format(file), fzf(palettes[mode]))
+  vim.list_extend(delta_config, delta(palettes[mode], file, mode))
   -- README swatches; the gray outline keeps them visible on any page background
   for _, key in ipairs({ "bg", "fg", "pink", "cyan", "green", "orange", "purple" }) do
     write(("assets/swatches/%s-%s.svg"):format(file, key), {
@@ -211,5 +482,6 @@ for mode, name in pairs({ dark = "Nightdrive", light = "Daybreak" }) do
     })
   end
 end
+write("delta/vespertine.gitconfig", delta_config)
 write("lazygit/vespertine.yml", lazygit())
 write("obsidian/theme.css", obsidian())
