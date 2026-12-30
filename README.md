@@ -1,10 +1,10 @@
 # VESPERTINE / 84
 
-A retro neon color theme with two modes: **After Hours** (dark) and **Miami Morning** (light).
+A retro neon color theme with two modes: **Nightdrive** (dark) and **Miami Morning** (light).
 
 | | Background | Text | Pink | Cyan | Green | Orange | Purple |
 |---|---|---|---|---|---|---|---|
-| After Hours | `#100E1B` | `#EDE8F7` | `#FF62B6` | `#39DDF3` | `#B5E66B` | `#FF965C` | `#B58AFF` |
+| Nightdrive | `#100E1B` | `#EDE8F7` | `#FF62B6` | `#39DDF3` | `#B5E66B` | `#FF965C` | `#B58AFF` |
 | Miami Morning | `#FFF6EA` | `#2A2037` | `#AE136F` | `#006D85` | `#496C00` | `#AA470B` | `#7035B9` |
 
 ## Neovim
@@ -14,7 +14,7 @@ vim.pack.add({ "https://github.com/ElDrinko/vespertine-84" })
 vim.cmd.colorscheme("vespertine") -- follows 'background'
 ```
 
-`vespertine-after-hours` and `vespertine-miami-morning` pick a mode directly.
+`vespertine-nightdrive` and `vespertine-miami-morning` pick a mode directly.
 
 ## lualine
 
@@ -29,7 +29,7 @@ require("lualine").setup({ options = { theme = "vespertine" } })
 Copy the files in `ghostty/` to `~/.config/ghostty/themes/`, then:
 
 ```
-theme = dark:vespertine-after-hours,light:vespertine-miami-morning
+theme = dark:vespertine-nightdrive,light:vespertine-miami-morning
 ```
 
 ## WezTerm
@@ -37,7 +37,7 @@ theme = dark:vespertine-after-hours,light:vespertine-miami-morning
 Copy the files in `wezterm/` to `~/.config/wezterm/colors/`, then:
 
 ```lua
-config.color_scheme = "VESPERTINE / 84: After Hours" -- or "VESPERTINE / 84: Miami Morning"
+config.color_scheme = "VESPERTINE / 84: Nightdrive" -- or "VESPERTINE / 84: Miami Morning"
 ```
 
 ## lazygit

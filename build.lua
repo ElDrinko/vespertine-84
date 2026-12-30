@@ -187,7 +187,7 @@ local function obsidian()
   return t
 end
 
-for mode, name in pairs({ dark = "After Hours", light = "Miami Morning" }) do
+for mode, name in pairs({ dark = "Nightdrive", light = "Miami Morning" }) do
   local file = "vespertine-" .. name:lower():gsub(" ", "-")
   write("ghostty/" .. file, ghostty(palettes[mode]))
   write(("wezterm/%s.toml"):format(file), wezterm(palettes[mode], "VESPERTINE / 84: " .. name))

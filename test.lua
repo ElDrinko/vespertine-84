@@ -14,7 +14,7 @@ local function check(mode)
   assert(line.normal.a.bg == p.cyan and line.normal.c.bg == p.bg_sidebar)
 end
 
-vim.cmd.colorscheme("vespertine-after-hours")
+vim.cmd.colorscheme("vespertine-nightdrive")
 check("dark")
 vim.cmd.colorscheme("vespertine-miami-morning")
 check("light")
