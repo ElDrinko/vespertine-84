@@ -146,7 +146,9 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $(cat ~/.config/fzf/vespertine-nightd
 
 ## Obsidian
 
-Copy `manifest.json` and `obsidian/theme.css` to `<vault>/.obsidian/themes/vespertine-84/`, then choose it under Settings → Appearance. Both modes are included.
+Under Settings → Appearance, select **Manage** next to Themes, search for `vespertine-84` and install it. It's also on the [Obsidian Community site](https://community.obsidian.md/themes/vespertine-84). Both modes are included.
+
+To install it by hand, copy `manifest.json` and `obsidian/theme.css` to `<vault>/.obsidian/themes/vespertine-84/`.
 
 ## Changing colors
 
