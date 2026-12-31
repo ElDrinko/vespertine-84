@@ -1,0 +1,33 @@
+name: release
+
+# Publishes a release when a merge changed the version in manifest.json.
+# Runs after the test workflow, and only if it passed on main.
+on:
+  workflow_run:
+    workflows: [test]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # a fork's branch can be called main too, so only accept pushes
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMMIT: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.COMMIT }}
+      - run: |
+          version=$(jq -er .version manifest.json)
+          if gh release view "$version" > /dev/null 2>&1; then
+            echo "$version is already released"
+          else
+            gh release create "$version" manifest.json obsidian/theme.css --target "$COMMIT" --title "$version" --generate-notes
+          fi
