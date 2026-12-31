@@ -237,6 +237,13 @@ local function tmux(p)
   set("menu-border-style", on(p.border, p.bg_popup))
   set("popup-border-style", "fg=" .. p.border)
   set("clock-mode-colour", p.purple)
+  -- single colors for the user's own formats
+  for _, name in ipairs({
+    "bg", "bg_sidebar", "fg", "fg_secondary", "fg_muted", "border",
+    "red", "orange", "yellow", "green", "teal", "cyan", "blue", "purple", "pink", "peach",
+  }) do
+    set("@vespertine_" .. name, p[name])
+  end
   return t
 end
 

@@ -64,6 +64,8 @@ for theme in nightdrive:dark daybreak:light; do
 
   tmux -L "$socket-inner" -f "$root/tmux/$theme.conf" new-session -d
   expect tmux "$(color 48 pink)" "TMUX= tmux -L $socket-inner attach"
+  tmux -L "$socket-inner" set -g status-right '#[fg=#{@vespertine_teal}]teal'
+  expect "tmux colors" "$(color 38 teal)" "TMUX= tmux -L $socket-inner attach"
   tmux -L "$socket-inner" kill-server
 
   if has bat; then
