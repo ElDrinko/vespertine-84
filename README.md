@@ -98,6 +98,14 @@ source-file ~/.config/tmux/vespertine-nightdrive.conf # or vespertine-daybreak.c
 
 This only sets colors. Your status line keeps its layout, and colors written into its formats still win.
 
+To use the theme's colors in your own formats, write for example `#{@vespertine_pink}`:
+
+```tmux
+set -g status-right "#[fg=#{@vespertine_pink}]%H:%M"
+```
+
+The names are `bg`, `bg_sidebar`, `fg`, `fg_secondary`, `fg_muted`, `border`, `red`, `orange`, `yellow`, `green`, `teal`, `cyan`, `blue`, `purple`, `pink` and `peach`.
+
 ## yazi
 
 Copy the folders in `yazi/` to `~/.config/yazi/flavors/`, then in `~/.config/yazi/theme.toml`:
