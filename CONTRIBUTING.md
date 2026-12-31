@@ -36,3 +36,7 @@ CI must pass before a pull request is merged. Run the same tests on your compute
 nvim --clean -l test.lua # palette, contrast and generated files
 ./test-tools.sh          # opens each theme in its real app, skips tools you don't have
 ```
+
+## Releasing
+
+Raise the version in `manifest.json`. Once that is merged and the test passes, GitHub publishes the release. Obsidian users only get theme changes through a release.
